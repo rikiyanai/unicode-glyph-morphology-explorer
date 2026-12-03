@@ -1,5 +1,42 @@
 # Failure Log
 
+## 2026-11-05 — repeated upright marks must not become a generic glyph prior
+
+- Confirmed the prior operator complaint in Shallot's November 3 ledger.
+  The corpus's mixed-context `i/l/|` totals cannot authorize outline dominance.
+- Added a complete-passage evidence export requiring role and organization;
+  it rejects glyph filtering and supplies no frequency scores or glyph votes.
+  Discovery remains available, with an explicit transfer warning in the viewer.
+- Packaged and opened six native image/exact-TXT comparisons. Fifteen focused
+  tests pass, preserving valid hatch/fold/branch uses and all comparison pixels.
+- Scope: the reviewed export only. Existing aggregate tables and renderer
+  owners are untouched; runtime over-selection is not claimed fixed.
+
+## 2026-11-04 — replace inferred script roles with reviewed source occurrences
+
+- Added 33 explicitly reviewed passages in eight TRAIN drawings, with native
+  images, exact rows, source hashes, source-address queries and uncertainty.
+- Drawing/lettering/spacing labels apply only to selected occurrences; the same
+  `i` has caption, hatching and fold uses. Unselected occurrences remain unreviewed.
+- The REVIEWED OCCURRENCES viewer axis exposes these labels beside their native
+  construction. The role bank and immutable aggregate counts are not overwritten.
+- Coverage is 320 selected addresses, not a claim that the corpus is classified.
+  Source-integrity tests do not independently certify the visual interpretations.
+
+## 2026-11-04 — corpus buckets were mistaken for semantic drawing labels
+
+- The AA-003 metadata said text kana/kanji were excluded, but the producer only
+  applies codepoint/set heuristics. This invited rarity-based vocabulary removal
+  and a false "artist prior" from raw, unnormalized counts.
+- The counting audit in `docs/code-provenance.md` identifies exact exclusions,
+  permissive false positives, rank truncation and the difference between stored
+  and rendered examples. Existing immutable aggregate bytes are preserved.
+- Producer notes, viewer warnings and authoring guidance now state those limits;
+  counter-tests cover known drawing glyphs rejected by the filter and nonsemantic
+  page tags. SJIS browsing also no longer depends on an absent discovery cache.
+- Numerical counting behavior is unchanged. This correction does not establish
+  a new semantic classifier, accepted vocabulary or renderer improvement.
+
 ## 2026-09-08 — D42.8 review sync kept standalone combination browser broad
 
 - The Asciicker FL-4512 D42.8 review corrected three claims that matter to this

@@ -1,0 +1,50 @@
+{
+  "tree": {
+    "slug": "9636c2401facd04b90778f4bfea720c3",
+    "posts": [
+      8,
+      35
+    ],
+    "notes": "#8 deliberate dots and roots; #35 selected root crop. Generated near-round crown is an interpretation and does not match the reference structure.",
+    "url": "https://aahub.org/mlt/9636c2401facd04b90778f4bfea720c3",
+    "gif": "tree.gif"
+  },
+  "cloud": {
+    "slug": "3c33aa91ad5a95d68ec09a85919643be",
+    "posts": [
+      22,
+      24
+    ],
+    "notes": "#22 nice cloud shape; #24 rectangle (292,108,233,133), deliberate dots communicating volume.",
+    "url": "https://aahub.org/mlt/3c33aa91ad5a95d68ec09a85919643be",
+    "gif": "cloud.gif"
+  },
+  "explosion": {
+    "slug": "a60392576bd5eefca3ed22d55606b85f",
+    "posts": [
+      85
+    ],
+    "notes": "Approved post #85. Study is an interpretation of its plume and ejecta, not copied art.",
+    "url": "https://aahub.org/mlt/a60392576bd5eefca3ed22d55606b85f",
+    "gif": "explosion.gif"
+  },
+  "rock-island": {
+    "slug": "3c33aa91ad5a95d68ec09a85919643be",
+    "posts": [
+      171
+    ],
+    "notes": "Selected first rectangle (17,349,172,118). Study omits architecture and infers unseen sides.",
+    "url": "https://aahub.org/mlt/3c33aa91ad5a95d68ec09a85919643be",
+    "gif": "rock-island.gif"
+  },
+  "hand": {
+    "slug": "d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
+    "posts": [
+      159
+    ],
+    "legacy": "te-ude-03/resK-154",
+    "notes": "Current post #159 verified against legacy resK-154 by entity decoding and whitespace-normalized text equality. Legacy drawing includes a held tooth; study omits it and infers the rear.",
+    "url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
+    "gif": "hand.gif"
+  }
+}

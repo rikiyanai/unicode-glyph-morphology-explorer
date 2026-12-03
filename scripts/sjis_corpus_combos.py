@@ -6,14 +6,14 @@ every training slug of a pinned ascii-art-archive snapshot. The categories follo
 ascii-art-authoring section 15:
 
   idioms     15.5 stroke-idiom table, counted verbatim
-  bigrams    touching glyph pairs (no space between), stroke glyphs only
-  trigrams   touching glyph triples, stroke glyphs only
+  bigrams    adjacent codepoint pairs (no half/full space), heuristic filter
+  trigrams   adjacent codepoint triples, same heuristic filter
   stacks     vertical pairs on adjacent rows whose centres lie within 3 px
              (15.4.4), keyed by the signed centre offset in px
   bands      tone bands (section 8, 15.7): runs of fine-texture glyphs reduced
              to their shortest repeating period
   spaces     whitespace spellings (15.4), with law violations counted
-  pages      outline / tone / mixed tag per page (15.7.4)
+  pages      unvalidated outline / tone / mixed codepoint-share tags
 
 Mirrors use the 15.5 swap table. A pooled count adds a combination's count
 to its mirror's count.
@@ -63,10 +63,20 @@ PITCH = 17  # AAHub line pitch at 16 px (skill 15.3.3)
 HALF, FULL = " ", "　"
 SPACES = (HALF, FULL)
 
+# These cautions also accompany historical snapshots in the viewer. They describe
+# the counters below; they do not silently relabel or alter pinned measurements.
+CORPUS_WARNINGS = (
+    "HEURISTIC COUNTS, NOT ARTIST LABELS OR A GLYPH ALLOWLIST",
+    "Codepoint classes do not distinguish drawing kana/kanji from written text.",
+    "Filtered, rank-truncated tables: an omitted glyph is not absent or unusable.",
+    "Adjacency/centre proximity is not verified ink contact or shared ownership.",
+)
+
 FINE_TEXTURE = set(".,;:'`､｡･・\"ﾞﾟ‘’´¨…‥゛゜")
 FW_STROKE = set("＿￣／＼｜⌒―─‐ー－～")
 ASCII_STROKE = set("_/\\|-~^=()[]{}<>!il")
-# Kana that the 15.5 idioms use as strokes, not as text.
+# Historical counting set inspired by selected idioms; incomplete, context-blind,
+# and not an exhaustive skill list of drawing kana.
 KANA_STROKES = set("ヽヾノﾉゝゞへヘﾍくイｲソｿツﾂシｼミﾐトﾞﾟｰﾆニ")
 # 从/彡 are the 15.5 debris material. 二 (103k) and the rest are hatching and
 # stroke kanji: 二 is the 10th most frequent non-space glyph in the training set.
@@ -79,11 +89,12 @@ IDIOMS = ["⌒ヽ", "(⌒", "⌒)", "（⌒", "⌒）", "ヽ_", "_ノ", "ゝ__�
 MIRROR = {"ヽ": "ノ", "ノ": "ヽ", "ﾉ": "ヽ", "(": ")", ")": "(", "（": "）", "）": "（",
           "／": "＼", "＼": "／", "/": "\\", "\\": "/", "｀": "´", "´": "｀",
           "<": ">", ">": "<", "[": "]", "]": "[", "{": "}", "}": "{", "「": "」", "」": "「"}
-# Glyphs the 15.5 table treats as horizontally symmetric.
+# Historical mirror-confidence guesses, not measured native-raster symmetry.
 SYMMETRIC = set("⌒＿￣｜|_-―─‐ー－=:;.,'!iil从彡ｌ^~～\"*+#oO0VvTxXAHIMUWY人亠丶")
 
 
 def glyph_class(ch: str) -> str:
+    """Codepoint/set bucket, not the depictive role of this occurrence."""
     cp = ord(ch)
     if ch in SPACES:
         return "space"
@@ -105,8 +116,11 @@ def glyph_class(ch: str) -> str:
 
 
 def is_stroke(ch: str) -> bool:
-    """A glyph used as line art. Text kana, kanji and alphanumerics are excluded, so
-    captions do not dominate the combination counts. i and l stay in (skill 15.6)."""
+    """Legacy counting predicate, not a semantic text/art detector or admission rule.
+
+    Hard-coded sets omit many valid drawing kana/kanji and admit some lettering,
+    filled forms and spacing symbols. No occurrence context is examined.
+    """
     k = glyph_class(ch)
     if k in ("fine_texture", "fullwidth_stroke", "ascii_stroke", "other_symbol"):
         return True
@@ -118,8 +132,11 @@ def is_stroke(ch: str) -> bool:
 
 
 def is_outline(g: str) -> bool:
-    """A combination with at least one stroke that is not fine texture. All-texture
-    combinations are tone and are reported as bands (section 8, 15.7)."""
+    """Not-all-fine-texture predicate; not evidence of a depicted outline.
+
+    Called after is_stroke for sequence tables. Stacks separately require both
+    members outside FINE_TEXTURE. Neither rule recognizes contours or shading.
+    """
     return any(c not in FINE_TEXTURE for c in g)
 
 
@@ -590,12 +607,25 @@ def main(argv: list[str] | None = None) -> int:
         "whitespace_law": dict(law),
         "page_tags": dict(page_tags),
         "notes": {
-            "stroke_filter": "bigrams/trigrams/stacks keep only line-art glyphs: strokes, fine texture, symbols, "
-                             "the 15.5 stroke kana and 从/彡. Text kana, kanji and alphanumerics other than i/l are excluded.",
-            "outline": "*_outline lists keep combinations with at least one non-fine-texture glyph (stacks: both); "
-                       "the unfiltered lists include tone, which bands summarise. Only *_outline, idioms and bands are rendered; "
+            "stroke_filter": "Legacy codepoint/set predicate is_stroke, not text/art classification. "
+                             "Includes fine texture, stroke sets, other_symbol, selected non-alphanumeric "
+                             "ASCII/fullwidth characters, KANA_STROKES and MATERIAL_KANJI. "
+                             "Many drawing kana/kanji are excluded; some lettering/filled forms remain.",
+            "class": "top_glyphs.class is a codepoint/set bucket, not an occurrence's depictive role.",
+            "frequency": "Raw character occurrences, including captions, labels, repeats and duplicate pieces; "
+                         "not deduplicated or normalized by artist, artwork, size or subject.",
+            "truncation": "top_glyphs and sequence/stack tables retain at most --top entries each; "
+                          "viewable is a further selected subset. Missing is not zero frequency or rejection.",
+            "page_tags": "Unvalidated codepoint-share heuristic: all kana count toward outline; all kanji "
+                         "count toward tone. Neither occurrence roles nor perceptual style are recognized.",
+            "adjacency": "Bigrams/trigrams are overlapping adjacent codepoint windows within tokens split "
+                         "only at U+0020/U+3000, not measured touching ink. Idioms use non-overlapping str.count.",
+            "outline": "Legacy extra predicate: at least one non-fine-texture glyph (stacks: both), "
+                       "not a verified contour. The base lists still use is_stroke and include tone. "
+                       "Only *_outline, idioms and bands are rendered; "
                        "rendered bigrams/trigrams/stacks skip one-glyph repeats (hatching, long strokes), which stay counted.",
-            "stack": "adjacent-row glyph pair whose centres differ by <= 3 px (15.4.4); dx_px = lower - upper centre",
+            "stack": "adjacent-row pair whose advance-box centres differ by <= 3 px; "
+                     "not measured ink contact; dx_px = rounded lower - upper centre",
             "pooled_n": "count + count of the 15.5-mirrored combination (mirror_exact=false: a glyph has no known partner)",
             "band": "maximal run (len >= 4) of fine-texture glyphs reduced to its shortest period (<= 3)",
             "spaces": "interior whitespace runs of length >= 2; F = U+3000 (11 px), h = U+0020 (5 px)",

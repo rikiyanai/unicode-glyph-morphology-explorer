@@ -1,5 +1,292 @@
 # Code provenance
 
+## Visible stroke / relationship review — 2026-11-05
+
+The earlier six-panel sample was not the requested visible, stroke-level audit.
+The requested HTML now lives at `assets/glyphs/roles/occurrence-review.html`,
+with its JS under `stroke-review/review.js` and declared asset builder
+`scripts/stroke_review_html.py`. Shallot's live front door serves that fixed
+owner at `/reference-review/`; the canonical Studio/MAIN review links it, next
+to the existing standalone second-devlog draft. The draft's content is unchanged.
+
+The browser pairs unmodified complete source images with selectable geometry
+circles, exact glyph/row/codepoint/pen addresses, explicitly authored visual
+relationships, paper selections and split-glyph span readings. Blue solid links
+mean authored relationships, not automatically certified literal ink contact;
+dashed links distinguish interruptions or separation. Red 8-connected raster
+components are measured geometry, not semantic stroke identities. In particular,
+the intact `て` is connected while its high bar and hooked span contribute
+differently; `ハ` has two separated strokes serving neighboring continuations.
+
+Coverage: 33 existing passage readings plus 12 additional regions, now re-read
+with their complete source images and exact region rows: vault recession,
+asymmetric eyes, a rejected root, pew recession, column spring, ear folds, open
+mouth, open cloud against sky tone, staggered wall bands, exposed rock/face turn,
+vessel ellipse and bounded rock-face dots. These are 45 records across 19
+drawings, not a full-corpus classifier. The 218-entry historical bank remains
+separately labelled, giving 251 available records and 121 distinct full-source
+texts. Unreviewed ink can be circled geometrically without receiving a role.
+Round72 has explicit contextual readings at all 26 ink-bearing glyph addresses
+and both large-round/small-lobe relationship chains; that completion is not
+silently generalized to the other drawings.
+
+Forty available preserved source PNGs passed exact thresholded-ink registration
+against the recorded font at their own 17- or 18-pixel row pitch; their original
+bytes are copied unchanged. Other sources explicitly display NEW NATIVE
+COMPARISON. Sources retain text/image hashes and exact original locators.
+The historical GIFs are unmodified v2 cloud/tree studies with their original
+pacing, references and placement records. Running GIF and paused annotated
+frames are separate views, never an unsynchronized overlay. Their contour/
+authored-dither labels come from the old producer; they are not a new inferred
+light/texture classifier. Arbitrary pen placement, fitted upright fragments,
+the tree's crown departure and its root-only qualification remain explicit.
+
+Primary sources re-opened: Ino interview (Inside-Games, 2024-12-28), the
+practitioner cap tutorial, Stone Story's original tutorial page and relevant
+P1 timestamped transcript sections. The HTML cites exact sections/times and
+separates their claims from the adopted skill and these reference readings.
+No per-glyph counts become drawing preferences, and no renderer code or visual
+acceptance is changed by this reference review.
+
+## Upright recurrence and transfer boundary — 2026-11-05
+
+The operator again identified over-selection of `i`, `l` and `|`. Shallot's
+canonical ledger already quotes the November 3 complaint, "VERTICALS
+DOMINATING", and records the incomplete Studio negative guard. This is a
+recurrence, not a newly discovered aesthetic preference.
+
+The pinned AA-003 raw table gives `|` 654,831, `i` 257,551 and `l` 177,782
+occurrences. These are mixed-context totals, not contour-selection weights.
+Directly re-inspected the eight-source batch's complete Round72, Madonna424,
+Smoke09 and Church073 native images and the selected fold, hatch, arch and
+round crops. The six-panel `review-sources/upright-context-comparison.png`
+shows native crops beside exact selected TXT rows/addresses. It distinguishes
+caption lettering, bounded façade hatching, `il` fold stems, a changing round
+construction, the turning arch band and a hooked `|ｿ` branch attachment.
+These are new Saitamaar comparisons, not original browser screenshots or
+current renderer output. Round72 legitimately has short upright side passages;
+it does not authorize extending those passages to replace caps and returns.
+
+Executable boundary: `occurrence_review.py --evidence` requires an explicit
+passage role and organization and rejects glyph filtering. Its API exports
+complete selected drawing passages with all spans, native positions, paper,
+confidence, full-source bindings and the paired crop. There is no frequency
+score, ranking, glyph-vote multiplication or caption admission. Empty role/
+organization intersections stay empty. `--glyph` remains discovery-only.
+The viewer displays the same transfer limit alongside every reviewed record.
+No global vertical codepoint ban or arbitrary percentage quota is introduced.
+
+Verification: 15 occurrence-review tests pass, including role separation,
+preserving complete Round72 source selections, glyph-export refusal, legitimate
+hatch/fold uses, and pixel-exact comparison panels. These tests enforce this
+new export boundary only. Existing aggregate browsing remains available and
+external code can still misuse raw counts; this is not a claim of control over
+all consumers. No MAIN/Studio renderer selection code changed. MAIN's existing
+single-word grammar and gated upright substitution remain unresolved; this
+corpus/export repair is not live visual acceptance or the renderer replacement.
+
+## Multimodal occurrence classifications — 2026-11-04
+
+The corpus counting audit is followed by actual classifications, not a renamed
+Unicode bucket. The manual source is
+`assets/glyphs/roles/occurrence_reviews.v1.json`; the binding manifest is
+`assets/glyphs/roles/occurrence_review_sources.v1.json`. Eight complete reference
+drawings and 33 region crops are packaged under the existing role owner in
+`assets/glyphs/roles/review-sources/`. `scripts/occurrence_review.py` packages,
+validates, queries and measures coverage; it never chooses semantic labels.
+
+### Direct inspection and classifications
+
+Read selected exact source rows together with the complete native images and
+target crops: Madonna424; smoke09/72/153/168; tree7; church073/126. Existing source
+PNGs were opened where available; all eight new full-text Saitamaar comparison
+PNGs and all 33 regional comparisons were also viewed directly. These new
+renders retain complete glyphs, natural advances, 16 px font and 17 px row pitch;
+they are labelled **comparisons**, not original screenshots or browser parity.
+The small nose, veil, caption, arch flank, diagonal-paper, dotted-field and shared
+ハ crops were checked in context, not inferred from character names or frequency.
+
+| Source | Contextual classifications retained in this batch |
+|---|---|
+| Madonna424 | `し` nose hook; `川` veil-stroke bundle; `ﾊ`/`ﾍ` hood slope; forehead `人` versus cowl `人`; bounded drapery punctuation and `il` fold stems. |
+| Smoke153 | Multi-row cap/flank/return construction; drawing `て`; explicitly protected fullwidth-space interior. |
+| Round72 | Changing crown/shoulder/upright/return construction; the two strokes of intact `ハ` serve neighboring small-lobe/large-round continuations. Sharing is a medium-confidence perceptual reading, not a physical joint or artist-workflow claim. |
+| Smoke09 | `i` façade hatching, horizontal `三` bands, deliberately heavy paired `┃`, and separate arc-like effect marks. |
+| Smoke168 | Bounded dense colon mass, thinning dot passage and pointed `＜` boundary turn. Interior tone is not automatically rejected filler. |
+| Tree7 | Texture carries the crown boundary; branch-entry hooks, trunk-bound punctuation, isolated leaf-like accents, root contact and separated ground patches have different roles. |
+| Church073 | Readable caption versus `ｲ二㌃゜ / ｲﾆア゜ / /ﾆｱ` and `くﾆ心、 / 寸ム / 寸ﾊ / ∨i, / Ⅵｉ` arch bands; central pillar's bounded colon field. |
+| Church126 | Caption, directional right-wall passages, thinning left field and selected paper intervals within the broad diagonal pale passage. No mathematical lighting detector is inferred. |
+
+Every record gives exact selectors, use, potentially multiple roles, path-led/
+region-led/coupled organization, protected paper, visual reading and qualitative
+confidence. The resolver adds one-based rows, zero-based half-open codepoint
+ranges and native pen positions. Whitespace is kept intact. Selection ambiguity
+or conflicting use labels fail validation rather than picking the first match.
+Construction roles describe the selected cooperating passage. Per-codepoint
+queries expose `passage_roles` explicitly, not a fabricated assignment of every
+individual ink stroke to all the roles of a surrounding multi-row construction.
+
+### Measured coverage and limits
+
+**33 reviewed passages, eight source drawings, 320 distinct selected source
+addresses:** 246 drawing, 33 lettering and 41 spacing. These sources contain
+11,748 codepoint addresses; **11,428 remain unreviewed**. All other corpus
+occurrences are also unreviewed. This is not completion of a 23,363-record or
+905,073-piece classification, nor a validated general semantic classifier.
+
+`i` in the basement caption is lettering; in the façade it is hatching; in
+Madonna's fold it is a stem. An identical `i` immediately outside the selected
+façade span remains unreviewed. The query API does not infer labels from glyph,
+script, frequency, proximity to another annotation or the old page tag.
+Protected-paper roles require explicit selections; ordinary spacing inside a
+selected word does not automatically become an opening.
+
+All inputs were read from the pinned archive commits with split hashes checked.
+All eight are TRAIN sources under their applicable corpus. AA-003 source text
+was also checked against its exact original AA-004 MLT index; filenames were not
+assumed to equal entry indices. The canonical role-bank font hash is enforced;
+every source codepoint has comparison-font coverage. No held-out source is used
+in this batch. Previously browsed component-library references are not silently
+included as training examples. No new attribution or approval is inferred.
+
+### Delivered review surface and checks
+
+`./run-families.sh --mode reviewed --glyph i` compares the selected occurrences
+in the actual curses viewer; `v` switches between overview and native pixels,
+`h/l` pan and `[/]` scroll exact addresses, source rows, rationale and provenance.
+The same information is available with `--dump`; no private font, source archive
+or discovery cache is needed to browse. `lookup(source,row,cp)` is address-based
+and fail-closed to unreviewed; there is no character-wide admission fallback.
+The existing 218-entry role bank and both pinned counting aggregates remain
+unchanged. No renderer consumes this batch automatically.
+
+The 11 occurrence-review tests pass: exact text/address binding, font/split
+provenance, pixel-identical registered crops, same-character different functions,
+positive drawing kana/kanji, spacing, shared ink, ambiguity/conflict rejection,
+coverage and actual cache-free viewer query. These tests verify transport and
+boundaries, not an independent visual judgment. **77 scoped checks pass** with the
+prepared environment on PATH: 11 occurrence, 24 corpus, 14 contextual, 10 native
+pattern, 7 construction-crop and 11 component-library tests. Initial wrapper
+failures used bare Python without dependencies; the prepared-PATH rerun passes
+without changing those tests. The 11 occurrence checks were repeated after
+clarifying passage-role scope. The cache-dependent full COMBOS gate is not part
+of these scoped checks. The actual reviewed viewer was exercised with native
+pixel toggling, horizontal panning, detail scrolling and clean quit.
+The authoring skill now routes occurrence-level
+classification in section 15.1.3. No commit, push, publication or motion claim.
+
+## AAHub counting and classification audit — 2026-11-04
+
+Audited the proposed use of AA-003 frequency as an "artist prior", removal of
+rare/heavy/filled glyphs, and classification labels to exclude "text kana".
+Those conclusions do not follow from this dataset. The producer is
+`scripts/sjis_corpus_combos.py`; the reproducible read-only audit is
+`scripts/sjis_corpus_audit.py`. No renderer or original artwork is changed.
+
+### Snapshot and units
+
+`assets/glyphs/corpus/aahub_aa003_train.sjis_combos.v1.json` SHA-256:
+`61b0537df3a37cd08904f9be09bd0d48a5e78e6a7a57ff2fbd412590289f8258`.
+Archive commit `3687cc564d3f542a3aaaea98b351713b360599f4`; split SHA-256
+`d61d856f26b0fd019797e6f5756bce0cc76249618c482962a14c364919a8d500`.
+114TRAIN topic directories,57held-out directories excluded;23,363`res*.txt`
+records,457,065lines,23,746,955character occurrences including spaces,4,469distinct
+characters. "Page" here means a source text record, not an artist, independently
+authored work, or a manually validated art-only region. All source rows are counted;
+there is no caption segmentation, per-artist normalization or deduplication.
+
+### What the actual code computes
+
+| Field | Definition and limitation |
+|---|---|
+| `top_glyphs` | Raw character counts over all rows; only the top300retained. Last entry is `王`,876occurrences. The remaining4,169glyphs are not represented in this table. |
+| `class` | Fixed sets first, then Unicode ranges. `kana`, `kanji`, `ascii_other` etc. describe codepoints, not the meaning of an occurrence. |
+| Combination filter | `is_stroke`: hard-coded stroke/texture/kana/kanji sets, permissive `other_symbol`, and non-alphanumeric ASCII/fullwidth others. No source context or text recognition. |
+| Bigrams/trigrams | Overlapping windows inside tokens split only at U+0020/U+3000. They need not touch in ink; other Unicode spacing can remain inside tokens. |
+| `*_outline` | Sequence contains at least one non-`FINE_TEXTURE` character; stacks require both. Does not recognize an outline, form edge or tone role. |
+| Stacks | All accepted pairs on adjacent rows with advance-box centres within3px, signed offset rounded to an integer. Not ink endpoints, one-to-one correspondence or connected strokes. |
+| Idioms | Fixed query strings, counted by non-overlapping `str.count`; not an exhaustive discovered vocabulary. |
+| Bands | Maximal fine-texture run of length≥4; one run counted, reduced to shortest period≤3or marked aperiodic. Not a semantic surface band detector. |
+| Page tags | All kana plus ASCII/fullwidth stroke classes count toward outline; all kanji plus fine texture toward tone; threshold0.6, otherwise mixed. Unvalidated and context-blind. |
+| Mirrors | Reversal plus an explicit substitution table, not a reflected-image proof. `mirror_exact` is table confidence, not measured ink parity. |
+| Ranking/display | At most300entries per sequence/stack table. Viewable examples are further selected and omit same-glyph repeats in bigram/trigram/stack examples, although counts retain them. |
+
+### Concrete failures of the proposed inference
+
+- The displayed300class histogram matches the quoted histogram exactly. It is a
+  histogram of **300retained glyph types**, not class shares over all occurrences
+  or a human annotation of23,363pieces.
+- `V`(22,588occurrences) and `L`(7,825) fail the legacy combination filter, not a
+  rarity test. `∠`(6,040), `ゝ`(21,538), `丿`(2,553), `乂`(11,421), `从`(5,619),
+  `ｿ`(5,021) pass it but occur in none of the three retained outline tables.
+  Passing the filter does not guarantee a place in the ranked tables. Separating
+  truncation from lack of eligible combinations requires untruncated sequence
+  counts; neither omission establishes glyph absence, rarity or unsuitability.
+- Known native drawing forms `ﾊ ハ し て 川 人 弋 寸 心` fail the filter. In
+  particular, `ハ` participates in the retained S72 shared-contour example;
+  `寸` and neighboring bundles construct the source church-basement arch band.
+  Whole native context, not script class, establishes their function.
+- Conversely `γ` and filled `■` pass the filter. A synthetic kana sentence is
+  tagged outline; a `川人寸` string is tagged tone. These are counterexamples to
+  semantic/style claims, not an automatic reclassification of those occurrences.
+- The stored bigram/trigram/stack outline tables contain64/60/41distinct glyphs;
+  union78. Rendered outline examples contain43. The quoted76bank glyphs cannot
+  be independently reconstructed without that separate bank and its intersection
+  code. Neither number is the full corpus alphabet.
+
+### Correction and permitted use
+
+The immutable aggregate's `notes.stroke_filter` claim that text kana/kanji were
+excluded is too strong; it is not a semantic filter. Its page-tag and "outline"
+labels also must not become artistic ground truth. Counts can locate candidate
+source passages. A frequency cost is an explicit modeling hypothesis, not an
+artist preference inferred from these raw counts; it must not discard a required
+source-supported form or outweigh relationships merely because its glyph is rare.
+Likewise, blanket removal of heavy/filled glyphs can remove required native weight,
+bands, masses or foliage. No new universal glyph allowlist follows from this audit.
+
+Updated producer descriptions and future output notes without changing numerical
+counting rules or overwriting either pinned aggregate. The viewer displays the
+cautions even for historical snapshots, calls bigrams/trigrams codepoint pairs/
+triples rather than touching ink, and includes counts/notes in its text dump.
+Fixed the SJIS-only launch path to index packaged rasters without requiring an
+unrelated private discovery cache; the wrapper now bypasses cache building for it.
+Regression tests exercise the misleading predicates, overlapping versus
+non-overlapping counts, Unicode spacing, stack multiplicity and ranked omissions.
+The authoring skill's section15.1.2 preserves the same interpretation boundary.
+
+### Verification
+
+Executed the optional raw replay against the pinned archive and verified split
+and input-set SHA-256, all114TRAIN memberships,23,363records,457,065lines,
+23,746,955character occurrences,4,469distinct characters, and all300retained
+glyph counts/ranks. Input-set SHA-256:
+`ac65fe3f2f583778dbb70ab1dfb6b480997f63b2c9fd13188bfccfdf20e46f7d`.
+There are197groups of byte-identical complete source texts and198occurrences
+beyond their first copies. This does not measure near-duplicates, copied passages
+inside different pieces, or independent authorship. Source counts for several
+valid forms below the top300cutoff include `乃`165, `夊`74, `㌧`157, `刋`73;
+these are corpus occurrences, not role annotations or automatic admissions.
+
+**66 scoped tests pass:** 24 corpus/counting, 14 contextual evidence, 10 native
+patterns, 7 supplied construction crops and 11 component-library checks. These
+include actual AA-003/AA-004 SJIS command-line loads without a discovery cache.
+The broader standalone contract suite has 13 passes and one startup error:
+COMBOS still requires its absent ignored discovery cache. Reproduced the same
+startup error using the unchanged HEAD viewer. Its earlier bare-Python dependency
+failure disappears with the declared environment on PATH. No discovery cache was
+rebuilt and no failure was weakened into a pass.
+
+AST comparison against HEAD confirms unchanged numerical logic in `glyph_class`,
+`is_stroke`, `is_outline`, `Accumulator`, `centres`, `mirror`, `period` and
+`aa003_input`. Both AA-003 and AA-004 aggregate files are byte-identical to HEAD.
+Opened the actual SJIS curses pane, checked counts and the caution while
+navigating, and quit; shortened the on-screen caution so native rasters remain
+visible in an 80-column terminal. Complete cautions remain in `--dump`.
+Sequence/stack totals were inspected and fixture-tested, not fully recounted over
+the archive. No corpus-wide semantic ground truth, MAIN rendering, movement,
+performance or visual acceptance claimed. No commit, push or publication.
+
 ## Component-library discovery and viewer intake — 2026-10-26
 
 User: "LOG AND MAKE IT DISCOVERABLE ALSO LOOK FOR MORE COMBOS WE MISSED".

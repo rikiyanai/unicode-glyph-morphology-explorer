@@ -21,15 +21,20 @@
 from __future__ import annotations
 
 import json
+import io
+import contextlib
+import collections
 import subprocess
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import sjis_corpus_combos as scc  # noqa: E402
+import sjis_corpus_audit as audit  # noqa: E402
 
 DATA = ROOT / "assets/glyphs/corpus/aahub_aa003_train.sjis_combos.v1.json"
 
@@ -185,13 +190,104 @@ class MirrorTable(unittest.TestCase):
         self.assertFalse(scc.mirror("ゝ_")[1])
 
 
+class CountingSemantics(unittest.TestCase):
+    """Counter-tests against treating the old predicates as semantic labels."""
+
+    def test_codepoint_classes_do_not_recognize_text_or_drawing(self) -> None:
+        for ch in "ﾊハして":
+            self.assertEqual(scc.glyph_class(ch), "kana")
+            self.assertFalse(scc.is_stroke(ch))
+        for ch in "川人弋寸心":
+            self.assertEqual(scc.glyph_class(ch), "kanji")
+            self.assertFalse(scc.is_stroke(ch))
+        for ch in "∠ゝ丿乂从ｿγ■":
+            self.assertTrue(scc.is_stroke(ch), ch)
+        for ch in "VL":
+            self.assertFalse(scc.is_stroke(ch))
+
+    def test_raw_counts_include_caption_letters_and_repetition(self) -> None:
+        acc = scc.Accumulator(_FlatMetrics())
+        acc.add_page("s", "VVVV\n____\n,,,,")
+        self.assertEqual(acc.glyphs["V"], 4)
+        self.assertNotIn("VV", acc.bigrams)
+        self.assertEqual(acc.bigrams["__"], 3)  # overlapping windows
+        self.assertEqual(acc.trigrams["___"], 2)
+        self.assertEqual(acc.idioms[",,"], 2)  # non-overlapping str.count
+        self.assertEqual(acc.bands[","], 1)  # one maximal run, not four glyphs
+
+    def test_page_tags_are_codepoint_heuristics_not_style(self) -> None:
+        acc = scc.Accumulator(_FlatMetrics())
+        acc.add_page("s", "これはてきすと")
+        acc.add_page("s", "川人寸")
+        self.assertEqual(acc.page_tags, {"outline": 1, "tone": 1})
+        self.assertTrue(scc.is_outline("■■"))
+
+    def test_tokens_split_only_half_and_full_spaces(self) -> None:
+        acc = scc.Accumulator(_FlatMetrics())
+        acc.add_page("s", "／ ￣　＼\n／ ￣")
+        self.assertNotIn("／￣", acc.bigrams)
+        self.assertIn("／ ", acc.bigrams)  # thin space is legacy other_symbol
+        self.assertIn(" ￣", acc.bigrams)
+
+    def test_stack_uses_centres_not_ink_contact_or_one_to_one_matching(self) -> None:
+        class NarrowMetrics:
+            def adv(self, ch):
+                return 3.0
+
+        acc = scc.Accumulator(NarrowMetrics())
+        acc.add_page("s", "|\n...")
+        self.assertEqual(acc.stacks[("|", ".", 0)], 1)
+        self.assertEqual(acc.stacks[("|", ".", 3)], 1)
+        self.assertEqual(sum(acc.stacks.values()), 2)
+        self.assertFalse(acc.stacks_outline)  # both must be non-fine-texture
+
+    def test_snapshot_truncation_does_not_imply_exclusion_or_rarity(self) -> None:
+        d = json.loads(DATA.read_text())
+        result = audit.audit_document(d)
+        self.assertEqual(d["distinct_glyphs"], 4469)
+        self.assertEqual(result["retained_top_glyphs"], 300)
+        self.assertEqual(result["retained_class_mismatches"], [])
+        self.assertEqual(result["outline_unique_glyph_counts"], {
+            "bigrams_outline": 64, "trigrams_outline": 60,
+            "stacks_outline": 41, "outline_union": 78, "rendered_outline": 43})
+        probes = {p["g"]: p for p in result["glyph_probes"]}
+        self.assertEqual(probes["ゝ"]["retained_rank_count"], (55, 21538))
+        self.assertTrue(probes["ゝ"]["passes_count_filter"])
+        self.assertEqual(probes["ゝ"]["present_in"], [])
+        self.assertEqual(probes["V"]["retained_rank_count"], (54, 22588))
+        self.assertFalse(probes["V"]["passes_count_filter"])
+
+    def test_quoted_histogram_counts_retained_types_not_occurrences(self) -> None:
+        rows = json.loads(DATA.read_text())["top_glyphs"]
+        types = collections.Counter(row["class"] for row in rows)
+        self.assertEqual(types, {"kana": 76, "other_symbol": 71, "ascii_other": 35,
+                                 "fullwidth_other": 34, "kanji": 32, "fine_texture": 20,
+                                 "ascii_stroke": 18, "fullwidth_stroke": 12, "space": 2})
+        weighted = collections.Counter()
+        for row in rows:
+            weighted[row["class"]] += row["n"]
+        self.assertNotEqual(types, weighted)
+
+
 class ViewerLoader(unittest.TestCase):
+    def test_packaged_sjis_browse_needs_no_discovery_cache(self) -> None:
+        import glyph_families_viewer as viewer
+        out = io.StringIO()
+        with mock.patch.object(viewer.ga, "Corpus", side_effect=AssertionError("discovery cache used")), \
+                mock.patch.object(sys, "argv", ["viewer", "--mode", "sjis", "--dump", "--limit", "1"]), \
+                contextlib.redirect_stdout(out):
+            self.assertEqual(viewer.main(), 0)
+        self.assertIn(scc.CORPUS_WARNINGS[0], out.getvalue())
+
     def test_sjis_axis_dumps_every_rendered_entry(self) -> None:
         n = len(json.loads(DATA.read_text(encoding="utf-8"))["viewable"])
         out = subprocess.run([sys.executable, str(ROOT / "scripts/glyph_families_viewer.py"),
                               "--mode", "sjis", "--dump"], capture_output=True, text=True, check=True).stdout
         self.assertIn(f"families={n}", out)
         self.assertIn("⌒ヽ  mirror ノ⌒", out)
+        for warning in scc.CORPUS_WARNINGS:
+            self.assertIn("CAUTION: " + warning, out)
+        self.assertIn("CODEPOINT PAIR", out)
 
     def test_corpus_flag_selects_aa004(self) -> None:
         n = len(json.loads(DATA4.read_text(encoding="utf-8"))["viewable"])

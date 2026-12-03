@@ -169,7 +169,7 @@ training slugs (23,363 pages) and drawn in Saitamaar 16 px at their true pixel
 offsets, each beside its mirror. The categories are:
 
 - recurring stroke arrangements;
-- touching stroke pairs and triples;
+- adjacent-codepoint pairs and triples passing a heuristic stroke filter;
 - vertical stacks whose centres lie within 3 px;
 - tone bands.
 
@@ -180,6 +180,120 @@ runs. Regenerating it requires the separate source dataset and font:
 python3 scripts/sjis_corpus_combos.py ARCHIVE SPLIT.json Saitamaar-Regular.ttf \
     --out assets/glyphs/corpus/aahub_aa003_train.sjis_combos.v1.json
 ```
+
+### What the corpus counts do and do not mean
+
+The AA-003 snapshot counts 23,363 `res*.txt` records in 114 topic directories,
+not independent artists or semantically annotated drawings. It contains 4,469
+distinct glyphs but retains only 300 in `top_glyphs`. The stored outline tables
+are filtered top-300 lists; their union contains 78 distinct glyphs, and the rendered
+outline subset contains 43. They are not a complete drawing alphabet.
+
+`class` is a codepoint/set bucket, **not text-versus-drawing classification**.
+The legacy combination filter excludes useful drawing glyphs such as `ハ し て
+川 寸` but accepts filled `■`. It accepts `∠ ゝ 丿 乂 从 ｿ` even though none
+appears in those retained outline tables. `ゝ` alone has 21,538 raw occurrences:
+absence from a ranked table does not establish rarity. Page tags likewise count
+all kana toward outline and all kanji toward tone; they are not validated styles.
+
+Bigrams/trigrams measure codepoint adjacency, not touching ink. Stacks measure
+advance-box centre proximity, not a stroke join. Raw counts include captions,
+labels, repeated hatching and duplicate pieces; they are not artist-normalized
+preferences. Do not drop rare, heavy, filled, kana or kanji glyphs by these labels.
+Inspect their complete native construction in the source context instead.
+
+The SJIS viewer and text dump display these cautions alongside counts and native
+rasters. The original immutable aggregates remain unchanged; their older
+`notes.stroke_filter` wording claiming text kana were removed is not supported
+by the implementation. New producer notes describe the actual predicates.
+
+Reproduce the counting/filter audit without discovery caches or a source archive:
+
+```sh
+python3 scripts/sjis_corpus_audit.py
+```
+
+Optionally add `--archive ARCHIVE --split SPLIT.json` to verify the input-set hash
+and replay raw glyph counts from the snapshot's TRAIN Git blobs. No files are
+written. See the [full counting audit](docs/code-provenance.md#aahub-counting-and-classification-audit--2026-11-04)
+for counting units, counterexamples and verification limits.
+
+### Browse multimodally classified occurrences
+
+**Visible stroke-level HTML:** the Shallot [front door](http://127.0.0.1:5480/apps/front-door/)
+links [the annotated reference review](http://127.0.0.1:5480/reference-review/occurrence-review.html).
+It pairs unmodified full-source images with toggleable ink-component circles,
+authored continuation/separation relationships, shared `ハ`/`て` contributions,
+explicit paper selections, exact text addresses, interview/tutorial/skill links,
+and the historical tree/cloud GIFs plus paused placement overlays. It offers
+33 passage readings and 12 additional region re-readings, with the full
+218-entry historical bank separately labelled (251 records, 121 distinct
+full-source texts). Round72 has contextual readings for all 26 ink-bearing
+glyph occurrences; that is not completion of individual-stroke semantics
+throughout the bank. Forty available preserved source PNGs are used only after
+pixel-exact registration; other views explicitly say new native comparison.
+
+Build the declared assets with `python3 scripts/stroke_review_html.py`.
+The HTML/JS owners are `assets/glyphs/roles/occurrence-review.html` and
+`assets/glyphs/roles/stroke-review/review.js`. The builder never changes the
+source counts, compiled role bank or source artwork. Red geometry circles do
+not assign semantic roles; unreviewed occurrences remain visibly unreviewed.
+
+```sh
+./run-families.sh --mode reviewed
+./run-families.sh --mode reviewed --glyph i
+python3 scripts/glyph_families_viewer.py --mode reviewed --glyph し --dump
+python3 scripts/occurrence_review.py --comparison
+python3 scripts/occurrence_review.py --evidence --role flank --organization path_led
+```
+
+This is a separate **REVIEWED OCCURRENCES** axis, not the old heuristic `class`
+field renamed. The initial batch classifies **33 passages in eight drawings**:
+Madonna424; smoke09/72/153/168; tree7; church073/126. Each selection was read in
+its full native-image context and exact source text. Its record contains drawing,
+lettering or spacing use; potentially multiple construction roles; path-led,
+region-led or coupled organization; protected paper; confidence and source
+addresses. High/medium confidence expresses a review judgment, not calibrated
+probabilities, artist intent or operator acceptance.
+Construction roles are passage-level; the per-codepoint API calls them
+`passage_roles`, not individual ink-stroke annotations.
+
+**Discovery is not selection permission.** Glyph queries cannot be combined
+with the `--evidence` export. That export requires a passage role and
+organization, returns complete selected passages with paper/source/native
+positions, and supplies no glyph-frequency score or ranking. Repeated façade
+`i` is one contextual witness, not sixteen votes for contour stems. Fold `il`
+and architectural `|` remain available in their own constructions; there is
+no global vertical-glyph ban. The export is reference evidence, not a live
+renderer admission policy. The six-panel native-image/exact-text comparison is
+`assets/glyphs/roles/review-sources/upright-context-comparison.png`.
+
+For example, `i` is lettering in the basement caption, hatching in a city façade,
+and a stem within Madonna's drapery construction. `し` makes a nose hook; `川`
+contributes veil strokes; `寸ム / 寸ﾊ` turn an arch band; `ハ` shares ink between
+two neighboring round continuations. These are labels for **those occurrences**,
+not meanings assigned to their Unicode characters.
+
+Coverage is explicit: **320 selected codepoint addresses** out of 11,748 in these
+eight sources (246 drawing, 33 lettering, 41 spacing). The other **11,428 addresses
+remain unreviewed**, as do the rest of the corpus. An identical neighboring `i`
+outside a selected span receives no inferred label. Generalization, automatic
+semantic classification and a complete corpus vocabulary are not delivered here.
+
+The manual labels are
+[`assets/glyphs/roles/occurrence_reviews.v1.json`](assets/glyphs/roles/occurrence_reviews.v1.json).
+Source bindings and images are self-contained under the same role owner. New
+Saitamaar comparisons are explicitly distinguished from original screenshots;
+glyphs are rendered intact at 16 px/native advances with 17 px row pitch. `v`
+switches to native pixels, `h/l` pan, and `[/]` scroll through the selected
+addresses, surrounding rows and provenance. No discovery cache or private font
+is needed to browse the packaged review.
+
+`python3 scripts/occurrence_review.py` verifies source hashes, selections and
+coverage. Explicit regeneration with `--write` needs the pinned archive, split
+owners and font; it reads TRAIN sources only and checks the original MLT indices
+against the text rather than guessing them from filenames. It does not generate
+semantic labels. Existing role-bank entries and aggregate counts are unchanged.
 
 ### Browse combinations in source context
 

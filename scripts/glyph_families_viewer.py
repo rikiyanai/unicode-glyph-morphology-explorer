@@ -21,6 +21,8 @@ Run:
         # useful combinations plus source-context evidence
     python3 scripts/glyph_families_viewer.py --mode context
         # browse source rows, provenance, annotations, and interpretation limits
+    python3 scripts/glyph_families_viewer.py --mode reviewed --glyph i
+        # compare explicitly reviewed drawing / lettering occurrences, not script buckets
     python3 scripts/glyph_families_viewer.py --mode patterns
         # native Saitamaar bundle/combination comparisons; no discovery cache build
     python3 scripts/glyph_families_viewer.py --mode round
@@ -75,12 +77,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 
 import glyph_features as gf  # noqa: E402
 import glyph_audit as ga  # noqa: E402
+from sjis_corpus_combos import CORPUS_WARNINGS  # noqa: E402
 
 N = gf.N
 CATALOG = gf.CACHE_DIR / "families.jsonl"
 META = gf.CACHE_DIR / "families.meta.json"
 MODES = ["all", "spin", "dir8", "ramp", "fill", "cycle", "mirror", "topo", "stroke",
-         "distract", "combo", "context", "authored", "sjis", "patterns", "round", "aaj", "parts"]
+         "distract", "combo", "context", "authored", "sjis", "patterns", "round", "aaj", "parts", "reviewed"]
 # Each discovery mode IS an axis; rotation (spin) is its own first-class axis,
 # distinct from the near-identical animation cycles. Display names make that
 # explicit so "view all axes" reads as real categories. dir8 = 8-way directed
@@ -90,12 +93,12 @@ MODES = ["all", "spin", "dir8", "ramp", "fill", "cycle", "mirror", "topo", "stro
 # runs + curated source context); context = source-backed multi-row evidence.
 AXIS_LABEL = {"all": "ALL", "spin": "ROTATE", "dir8": "DIR8", "ramp": "DENSITY",
               "fill": "FILL", "cycle": "CYCLE", "mirror": "MIRROR", "topo": "STRUCT",
-              "stroke": "FOLIAGE STROKES", "distract": "DISTRACT", "combo": "COMBOS",
+              "stroke": "FOLIAGE STROKES", "distract": "DISTRACT", "combo": "COMBOS", "reviewed": "REVIEWED OCCURRENCES",
               "context": "CONTEXT EVIDENCE", "authored": "AUTHORED", "sjis": "SJIS CORPUS",
               "patterns": "NATIVE PATTERNS", "round": "ROUND CONSTRUCTIONS", "aaj": "AA JUDGMENT", "parts": "COMPONENT LIBRARIES"}
 # Axes whose row order carries meaning (ranking / authored/evidence file order)
 # and must therefore survive the list pane's size sort.
-ORDERED_MODES = {"distract", "combo", "context", "authored", "sjis", "patterns", "round", "aaj", "parts"}
+ORDERED_MODES = {"distract", "combo", "context", "authored", "sjis", "patterns", "round", "aaj", "parts", "reviewed"}
 # Measured candidate data written by scripts/glyph_combo_gallery.py.
 MEASURED = gf.CACHE_DIR / "glyph_combo_measured.json"
 # The authored combination dictionary (offsets + codepoints + generated mirrors).
@@ -452,8 +455,20 @@ def load_seam_families(c: ga.Corpus, limit: int = 0) -> list[dict]:
     return fams
 
 
-SJIS_CATEGORY_LABEL = {"idiom": "15.5 idiom", "bigram": "touching pair", "trigram": "touching triple",
+SJIS_CATEGORY_LABEL = {"idiom": "15.5 idiom", "bigram": "codepoint pair", "trigram": "codepoint triple",
                        "stack": "vertical stack", "band": "tone band"}
+
+
+class SjisCorpus:
+    """Index packaged native rasters without an unrelated discovery/font cache."""
+
+    def __init__(self, doc: dict):
+        self.cps = sorted({ord(ch) for v in doc["viewable"]
+                           for key in ("lattice", "mirror_lattice") for row in v[key] for ch in row})
+        self.idx_of = {cp: i for i, cp in enumerate(self.cps)}
+
+    def i(self, cp: int) -> int | None:
+        return self.idx_of.get(cp)
 
 
 def load_sjis_corpus_families(c: ga.Corpus, limit: int = 0, mode: str = "sjis",
@@ -510,6 +525,7 @@ def load_sjis_corpus_families(c: ga.Corpus, limit: int = 0, mode: str = "sjis",
                       "source": source, "chars": chars, "mirror_chars": mchars,
                       "self_symmetric": chars == mchars,
                       "rows": _half_block_rows(v["rows"]), "mirror_rows": _half_block_rows(v["mirror_rows"]),
+                      "warnings": list(CORPUS_WARNINGS),
                       "missing": []},
         })
     return fams
@@ -694,6 +710,11 @@ def _context_detail_lines(record: dict, width: int, native: bool = False, x: int
     provenance = record.get("provenance") or {}
     interpretation = record.get("interpretation") or {}
     add(str(record.get("title", record.get("id", "context record"))))
+    if record.get("occurrence_review"):
+        review = record["occurrence_review"]
+        add(f"OCCURRENCE USE: {review['use']} / {review['organization']}")
+        add("PASSAGE ROLES: " + ", ".join(review["roles"]))
+        add("TRANSFER: " + record["transfer_limit"])
     if record.get("converter_template"):
         template = record["converter_template"]
         add("RECOVERED COMBINATION: " + template["text"])
@@ -727,6 +748,14 @@ def _context_detail_lines(record: dict, width: int, native: bool = False, x: int
         add("--- EXACT SOURCE TEXT / PROVENANCE (text columns are not native font metrics) ---")
     else:
         add("TEXT CONTEXT ONLY: terminal columns do not reproduce Saitamaar advances; inspect the paired native PNG before judging ink fit.")
+    if record.get("occurrence_review"):
+        review = record["occurrence_review"]
+        add(f"CONFIDENCE: {review['confidence']} (not calibrated probability)")
+        add("READING: " + review["reading"])
+        add("PAPER: " + review["paper"])
+        for span in review["spans"]:
+            add(f"SELECTED row {span['row']}, cp[{span['start_cp']}:{span['end_cp']}), pen[{span['pen_x']:g}:{span['pen_end_x']:g})px: {span['text']!r}")
+        add("Other source occurrences remain UNREVIEWED; no character-wide admission or text/drawing label.")
     add(f"pattern family: {record.get('pattern_family', 'unclassified')}")
     add("focus: " + " / ".join(record.get("focus_forms") or []))
     add("focus length is codepoints in a quoted form, not native width or the extent of this multi-row construction.")
@@ -941,6 +970,9 @@ def dump_families(c: ga.Corpus, fams: list[dict], mode: str) -> None:
             print(f"       {combo['id']}: {combo['chars']}  mirror {combo['mirror_chars']}"
                   + ("  (self-symmetric)" if combo["self_symmetric"] else ""))
             print(f"       source: {combo['source']}")
+            print(f"       note: {combo['note']}")
+            for warning in combo.get("warnings", []):
+                print(f"       CAUTION: {warning}")
             if combo["missing"]:
                 print("       MISSING from cache: "
                       + " ".join(f"U+{cp:04X}" for cp in combo["missing"]))
@@ -1113,7 +1145,7 @@ def run(stdscr, c: ga.Corpus, fams_all: list[dict], initial_mode: str, saved_onl
                 visible_count = max(0, h - 6)  # reserve the footer; do not overwrite a source row
                 max_scroll = max(0, len(detail) - visible_count)
                 context_scroll = min(context_scroll, max_scroll)
-                kind = ("parts" if context.get("component_library") else "round" if context.get("native_reference") else
+                kind = ("reviewed" if context.get("occurrence_review") else "parts" if context.get("component_library") else "round" if context.get("native_reference") else
                         "patterns" if context.get("native_comparisons") else "context")
                 safe(stdscr, 4, dx, f"{kind} {context_scroll + 1}-{min(len(detail), context_scroll + visible_count)}"
                      f" / {len(detail)}   [[]/[]] scroll", cset["dim"])
@@ -1128,18 +1160,24 @@ def run(stdscr, c: ga.Corpus, fams_all: list[dict], initial_mode: str, saved_onl
                      cset["hud"])
                 safe(stdscr, 5, dx, combo["note"][:avail], cset["dim"])
                 safe(stdscr, 6, dx, f"source: {combo['source']}"[:avail], cset["dim"])
+                raster_y = 7
+                if combo.get("warnings"):
+                    # Keep the native raster visible in a small terminal. The
+                    # complete cautions travel with the record and its --dump.
+                    safe(stdscr, raster_y, dx, "COUNTS ONLY; NOT A GLYPH ALLOWLIST", cset["dim"])
+                    raster_y += 1
                 main_rows, mir_rows = combo["rows"], combo["mirror_rows"]
                 cw = len(main_rows[0]) if main_rows else 0
                 if cw and cw * 2 + 4 <= avail:
-                    safe(stdscr, 7, dx, "ORIGINAL".ljust(cw + 4) + "MIRROR", cset["dim"])
+                    safe(stdscr, raster_y, dx, "ORIGINAL".ljust(cw + 4) + "MIRROR", cset["dim"])
                     for gy, (a, b) in enumerate(zip(main_rows, mir_rows)):
-                        safe(stdscr, 8 + gy, dx, a, cset["ink"])
-                        safe(stdscr, 8 + gy, dx + cw + 4, b, cset["ink"])
+                        safe(stdscr, raster_y + 1 + gy, dx, a, cset["ink"])
+                        safe(stdscr, raster_y + 1 + gy, dx + cw + 4, b, cset["ink"])
                 else:
-                    safe(stdscr, 7, dx, "ORIGINAL", cset["dim"])
+                    safe(stdscr, raster_y, dx, "ORIGINAL", cset["dim"])
                     for gy, a in enumerate(main_rows):
-                        safe(stdscr, 8 + gy, dx, a, cset["ink"])
-                    y0 = 9 + len(main_rows)
+                        safe(stdscr, raster_y + 1 + gy, dx, a, cset["ink"])
+                    y0 = raster_y + 2 + len(main_rows)
                     safe(stdscr, y0 - 1, dx, "MIRROR", cset["dim"])
                     for gy, b in enumerate(mir_rows):
                         safe(stdscr, y0 + gy, dx, b, cset["ink"])
@@ -1237,6 +1275,7 @@ def main() -> int:
                          "'patterns' for native Saitamaar bundle/combination comparisons, "
                          "'round' for operator construction crops and the circle profile, "
                          "'parts' for role-organized AAHub component libraries, "
+                         "'reviewed' for multimodal occurrence classifications, "
                          "'aaj' for all 40 recovered AA Judgment combinations, "
                          "or legacy 'seam' as an alias for combo")
     ap.add_argument("--dump", action="store_true",
@@ -1250,10 +1289,20 @@ def main() -> int:
     ap.add_argument("--library", help="parts: library ID from --list-libraries")
     ap.add_argument("--section", help="parts: literal source-section substring (for example 円形 or 2行)")
     ap.add_argument("--list-libraries", action="store_true", help="parts: list sources, IDs and original section labels")
+    ap.add_argument("--glyph", help="reviewed: filter selected occurrences by one exact character, not its class")
     args = ap.parse_args()
     if (args.library or args.section or args.list_libraries) and args.mode != "parts":
         ap.error("--library / --section / --list-libraries require --mode parts")
-    if args.mode == "parts":
+    if args.glyph and (args.mode != "reviewed" or len(args.glyph) != 1):
+        ap.error("--glyph requires --mode reviewed and one exact character")
+    if args.mode == "reviewed":
+        import occurrence_review as occurrence
+        try:
+            review_doc, review_sources = occurrence.load()
+        except (OSError, ValueError, KeyError) as exc:
+            ap.error(str(exc))
+        c = occurrence.ReviewCorpus(review_doc)
+    elif args.mode == "parts":
         import component_library_intake as component_intake
         try:
             component_doc = component_intake.load()
@@ -1291,6 +1340,11 @@ def main() -> int:
         crop_doc = profile_circles.extend(crops.load())
         import component_library_intake as component_intake
         c = component_intake.ComponentCorpus(context_doc["families"] + crop_doc["families"] + component_intake.load()["families"])
+    elif args.mode == "sjis":
+        try:
+            c = SjisCorpus(json.loads(SJIS_CORPORA[args.corpus].read_text(encoding="utf-8")))
+        except (OSError, ValueError, KeyError) as exc:
+            ap.error(str(exc))
     elif args.mode == "patterns":
         import saitamaar_pattern_intake as intake
         try:
@@ -1303,7 +1357,7 @@ def main() -> int:
     if args.saved and args.foliage_strokes:
         ap.error("--saved and --foliage-strokes select different review sources")
     if (args.saved or args.foliage_strokes) and args.mode in ("distract", "combo", "context",
-                                                               "authored", "seam", "sjis", "patterns", "round", "aaj", "parts"):
+                                                               "authored", "seam", "sjis", "patterns", "round", "aaj", "parts", "reviewed"):
         ap.error(f"--mode {args.mode} replaces the family source; it cannot be "
                  f"combined with --saved / --foliage-strokes")
     if args.foliage_strokes:
@@ -1324,6 +1378,9 @@ def main() -> int:
     elif args.mode == "aaj":
         fams = load_aaj_families(c, doc=aaj_doc)
         initial_mode = "aaj"
+    elif args.mode == "reviewed":
+        fams = occurrence.viewer_families(c, review_doc, review_sources, args.glyph)
+        initial_mode = "reviewed"
     elif args.mode == "context":
         fams = load_context_families(c) + load_round_families(c, mode="context") + load_component_families(c, mode="context")
         initial_mode = "context"

@@ -1,0 +1,38 @@
+Revision 2, 2026-10-12 UTC
+
+Read ascii-art-authoring/SKILL.md, especially structural selection 2.1–2.2,
+dithering section 8, primary keyframe/animation section 9, and native metric
+and glyph-shape principles section 15. Read structural-line-selection.md.
+Inspected actual source rasters for tree, cloud volume, explosion, island and
+hand and read the current swipe notes, rather than relying on yes/no lists.
+
+Correction to revision 1: top-aligning each glyph had erased its native in-row
+position. Revision 2 typesets against Saitamaar's common ascender baseline.
+Dots/underscores/accents now retain their native vertical ink placement.
+
+The forms, stroke selection, material alphabets and bounded dither patches
+are authored in render.py. Rendering projects them at 96 yaw angles. This
+includes automatic numerical contour-to-glyph fitting, so it is NOT a set of
+96 manually typed/individually hand-drawn frames. Per-frame placed-glyph JSON
+is retained; it is NOT declared ordinary text because offsets are not limited
+to legal U+3000/U+0020 spacing. These limitations remain explicit.
+
+Fixed-form tree: near-round crown, trunk, principal branch attachment, roots,
+separate foliage vocabulary and lower crown dither. No per-frame rescaling.
+Cloud: asymmetrical lobe volume, explicit lobe rim arcs and lower ./: bands.
+Explosion: source-inspired broad mound, rising plume, lobe arcs and ejecta;
+frozen form, not lifecycle animation. Tone is local to named lobe charts.
+Island: shelf rim, outer taper, selected fractured lines and flank patches.
+Hand: palm, fixed splayed finger lengths, bent thumb, joint/palm creases and
+rear nail curves. Side-view thickness is fixed; no skin tone dots.
+
+Rejected directions preserved in the prior output: disconnected eight-view
+redraws; cone-like wireframe island; featureless explosion mound; glyph-top
+alignment. Structural improvement is not a claim of operator acceptance.
+The fitter can still produce sparse joints, camera-driven glyph changes and
+overly geometric segments. No Shallot source was modified or runtime launched.
+
+Citation correction: every GIF now embeds the full AAHub URL and post IDs.
+Current hand #159 maps to legacy resK-154. The crown remains a large dominant
+ellipsoid; the heavy trunk glyphs come from fitting and 2x enlargement.
+These remain known departures, not reference-approved choices.
