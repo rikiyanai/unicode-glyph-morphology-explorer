@@ -57,7 +57,7 @@
     "tangent_out": "S",
     "curvature": "convex",
     "inside": "below",
-    "paper": "inside the pinky between left flank (|/l/〉/|) and right diagonal ヽ→ヽ、→l; also the parallel paper gap to the ring finger's flank at 305-309"
+      "paper": "inside the rightmost capped digit between left course |/l/〉/| and right course ヽ→ヽ、→l; also the paper gap to the neighboring course at305–309. Its former pinky name and the neighbor's ring-finger name are unresolved, not automatically reversed."
    },
    "native": {
     "rows": [
@@ -94,15 +94,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Cooperating joins and caps (hand rows 4/7 `/⌒ヽ`, rows 11–13 `l〉`, `人`, `ヽノ`); aahub-reference-index.md 'Other individually cited pieces' Hand aa[159]; structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Cooperating joins and caps' and 'Hand: web recesses and paper beside the pinky'; accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a o4/p4 records this digit by position after operator58603 identified o5 as pinky. Historical named-cap assignments are superseded, not a new mirrored ordering."
    },
    "crop": "crops/sk-hand-pinky-cap.png",
-   "note": "Pinky tip whose cap hands off asymmetrically: the right side descends as a stepped ヽ/ヽ、 shoulder while the left drops straight; a knuckle `〉-‐` crease stays open.",
+    "note": "Rightmost capped digit, exact anatomical identity unresolved: the cap hands off asymmetrically to stepped ヽ/ヽ、 on the right and a straighter left course; interior `〉-‐` remains open. Stable id sk-hand-pinky-cap is historical and disputed because the operator identifies the separate left bent o5 as pinky. This digit is not automatically renamed thumb.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited cooperating cap (second `/⌒ヽ`, row 7); not the parent's row-4 sample region; no operator rejection recorded"
+      "reason": "Cooperating cap geometry retained; named pinky identification withdrawn after operator58603 and accepted aa1590dcdbecb o4/p4. Current description is positional; historical logs remain unchanged."
    },
-   "inspection": "row 7 `/⌒ヽ` (pens 341/349/365) caps the pinky; right side steps out `ヽ`@372 r8 → `ヽ、`@380/392 r9 → flank `l`@390 r10-11 (cap→shoulder→flank); left flank `|`@336 r8, `l`@340 r9 bulges to `〉`@344 r10 then `|`@343 r11; `-‐`@352-360 r10 is an open knuckle crease leaving the 〉 and stopping ~22px before the right flank; ring finger's right flank `|`/`l`@305-309 r7-10 runs parallel with paper between and turns `ヽ、`@309 r11 into the web",
+    "inspection": "row7 `/⌒ヽ` (pens341/349/365) caps the rightmost digit; right side steps `ヽ`@372 r8 → `ヽ、`@380/392 r9 → `l`@390 r10–11. Left course `|`@336 r8 / `l`@340 r9 turns to `〉`@344 r10 then `|`@343 r11; `-‐`@352–360 r10 stops before the right course. Neighboring `|`/`l`@305–309 r7–10 remains across paper and turns `ヽ、`@309 r11. Native one-based row/pen addresses preserved; neither course has a newly established digit name.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -124,7 +124,7 @@
     "tangent_out": "S",
     "curvature": "convex",
     "inside": "below",
-    "paper": "inside the thumb pad under `⌒`, left of `）` and above the `ノ` return; between the `人` legs; the thumb/palm opening begins right of the `人` right leg and must stay open"
+      "paper": "inside the operator-identified left pinky under `⌒`, left of `）` and above the `ノ` return; between the `人` legs and in the adjacent diagonal paper strip. The historical thumb-pad and thumb/palm names are superseded."
    },
    "native": {
     "rows": [
@@ -161,15 +161,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Cooperating joins and caps (hand rows 4/7 `/⌒ヽ`, rows 11–13 `l〉`, `人`, `ヽノ`); aahub-reference-index.md 'Other individually cited pieces' Hand aa[159]; structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Cooperating joins and caps' and 'Hand: web recesses and paper beside the pinky'; operator correction 2026-12-10T18:18:29.423Z, root session01a23cac physical58603, accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a o5/p4. Historical sk-hand-thumb-cap is a stable disputed alias, not current thumb identification."
    },
    "crop": "crops/sk-hand-thumb-cap.png",
-   "note": "Rounded thumb cap `/⌒ヽ` whose right edge `）` forks at `人`: the left leg drops to the `ノ` (r14) thumb return that closes the pad, the right leg continues as the lower edge of the thumb/palm opening (see sk-hand-diagonal-strip-return). The cap is not the junction; `人` is a contour fork in the picture plane, not proof that two surfaces intersect.",
+    "note": "Operator-corrected pinky, formerly misnamed thumb: rounded `/⌒ヽ` cap, `）` edge, `人` fork and lower `ノ` return cooperate across rows. The right leg continues beside the diagonal paper strip (sk-hand-diagonal-strip-return). Stable id sk-hand-thumb-cap is retained only for compatibility and historical lookup; it does not name the current anatomy. The cap is not itself a junction; the `人` fork does not prove intersecting surfaces. Whether `〉` is a nail edge or knuckle cue remains unresolved.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited (`l〉`, `人` rows 11–12); no operator rejection recorded"
+      "reason": "Native geometry retained; current anatomical name corrected to pinky by explicit operator58603 and accepted aa1590dcdbecb o5. Earlier thumb identification is superseded; historical logs are preserved."
    },
-   "inspection": "row 10 `/⌒ヽ`@87/95/111 caps; left flank `l〉`@87/90 r11 (〉 = small outward knuckle bump) → `/`@82 r12 → `l`@80 r13 → `ヽ`@82 r14; right edge `）`@119 r11 descends into `人`@112 r12 whose left leg continues down to `ノ`@116 r14 and whose right leg joins the `ヽ、`@126 r13 diagonal; `l`@123 r10 beside the cap is the neighbouring finger's flank, kept separate by a 1px gap",
+    "inspection": "row10 `/⌒ヽ`@87/95/111 caps the operator-identified left pinky; left course `l〉`@87/90 r11 → `/`@82 r12 → `l`@80 r13 → `ヽ`@82 r14. The function of `〉` as nail or knuckle cue is unresolved. Right `）`@119 r11 descends toward `人`@112 r12; its left leg continues toward `ノ`@116 r14 and right leg toward `ヽ、`@126 r13. Adjacent `l`@123 r10 remains separate. Native one-based row/pen coordinates are retained; current annotation o5 uses zero-based r9–13. No thumb joint or thumb-index anatomy is inferred.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -191,7 +191,7 @@
     "tangent_out": "NE",
     "curvature": "convex",
     "inside": "above",
-    "paper": "the narrow strip between the two parallel diagonals is the thumb/palm (thumb–index) opening: it stays paper down to the `,/` floor and must not be bridged by a continuous stroke"
+      "paper": "the narrow paper strip beside the operator-identified left pinky stays between opposed diagonal courses down to the `,/` return; the former thumb–index opening identification is superseded, and the neighboring digit identity is unresolved"
    },
    "native": {
     "rows": [
@@ -230,15 +230,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Sparse interior cues (hand resK-154 rows 3/6/7 `ー`, `ｰ-`, `-‐`; rows 9–13 webbing and thumb/palm); structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Sparse interior cues' and 'Hand: web recesses and paper beside the pinky'; operator correction 2026-12-10T18:18:29.423Z, root session01a23cac physical58603, accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a p1/o5. Historical thumb/palm and thumb-index citations are superseded anatomical readings, not current authority."
    },
    "crop": "crops/sk-hand-diagonal-strip-return.png",
-   "note": "Thumb/palm opening: the upper diagonal (`ヽ、`→`ヽ、`→`＼`) continues the index finger's left flank, the lower one (`ヽ、`→`＼`) continues the thumb's `人` right leg, and the paper strip between them is closed by a 2-row `,/` floor return. Id kept for stability: 'strip-return' names the opening and its floor, not an elongated form. The earlier tentative reading 'thumb's folded segment' is not supported by the crop, because the upper edge belongs to the index finger.",
+    "note": "Paper strip beside the operator-identified pinky: the upper `ヽ、`→`ヽ、`→`＼` course and lower `ヽ、`→`＼` course approach the `,/` return while preserving a narrow paper interval. The lower course leaves the adjacent `人` fork; this does not establish thumb anatomy. Stable id retained. Earlier thumb/palm, thumb-index and index-flank assignments are superseded by the operator correction and accepted aa159 p1; neighboring digit identities remain unresolved.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited: Worked multi-row constructions, Hand rows 10–13 (thumb/palm opening) and Sparse interior cues rows 9–13; the opening reading is an agent reading of flank continuity in the crop, not an operator label; no operator note"
+      "reason": "Geometry retained; anatomical prose corrected manually against operator58603 and accepted aa1590dcdbecb. The operator identifies the adjacent left bent digit as pinky; the paper-strip construction is an agent observation, not a new operator region label or tested removal result."
    },
-   "inspection": "upper diagonal `ヽ、`@127/139 r11 → `ヽ、`@139/151 r12 → `＼`@149 r13 → `,`@165 r13; lower diagonal `ヽ、`@126/138 r13 → `＼`@138 r14 → `,`@154 r14; `/`@157 r14 rises from the lower end to the upper `,`@165 — the tip return; `‐`@142 r10 is an open interior cue between `l`@123 and `＼`@161, `_!`@154/159 r9 the palm edge above; recheck 2026-10-27: index left flank `l`@119 r9 → `l`@123 r10 runs straight into the upper `ヽ、`@127 r11 (also seen in a context crop rows 6–15 x75–200: `|`@115 r8), while the lower `ヽ、`@126 r13 leaves the thumb's `人`@112 r12 — the strip is the gap between index/palm and thumb",
+    "inspection": "upper diagonal `ヽ、`@127/139 r11 → `ヽ、`@139/151 r12 → `＼`@149 r13 → `,`@165 r13; lower diagonal `ヽ、`@126/138 r13 → `＼`@138 r14 → `,`@154 r14; `/`@157 r14 rises toward the upper comma as a local return. `‐`@142 r10 is an open interior cue between `l`@123 and `＼`@161; `_!`@154/159 r9 is the neighboring root course above. The upper course continues from `l`@119 r9 / `l`@123 r10; the lower course leaves `人`@112 r12 beside the operator-identified pinky. These are retained native one-based row/pen addresses, not proof of the superseded index/thumb assignments. Current aa159 p1 uses zero-based rows; historical inspection_log remains unchanged.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -258,7 +258,7 @@
     "tangent_out": "N",
     "curvature": "convex",
     "inside": "above",
-    "paper": "the 20px gap between middle-finger right flank and ring-finger left flank is paper down to the `__` floor; palm below has only two dots"
+      "paper": "the gap between the two central rising courses stays paper down to the `__` floor; two dots sit below. Historical middle/ring assignments are unresolved after the o5-pinky correction."
    },
    "native": {
     "rows": [
@@ -293,15 +293,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Sparse interior cues (hand resK-154 rows 3/6/7 `ー`, `ｰ-`, `-‐`; rows 9–13 webbing and thumb/palm); structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Sparse interior cues' and 'Hand: web recesses and paper beside the pinky'; accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a p3 withdraws historical named-web anatomy after operator58603. The retained central recess is a positional construction observation."
    },
    "crop": "crops/sk-hand-middle-ring-web.png",
-   "note": "Web between two fingers drawn as a squared U `!__,!`: two flanks drop into one shallow floor; two dots below mark the knuckle line instead of a stroke.",
+    "note": "Central digit-root recess drawn as squared U `!__,!`: two rising courses meet a shallow floor, with two separated dots below. Stable id retains the historical middle/ring wording for compatibility; exact digit identities and a specific knuckle interpretation are not established by those dots.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited hand webbing (rows 9–13); no operator rejection recorded"
+      "reason": "Central recess geometry retained; named middle/ring mapping withdrawn under operator58603 and accepted aa1590dcdbecb p3. Current reading is positional; historical inspection logs remain unchanged."
    },
-   "inspection": "middle finger's right flank `|`@233-234 r7-8 and ring finger's left flank `|`@253-254 r7-8 descend in parallel; r9 `!__,!`@238/242/247/252/255 closes the gap (`!` posts narrower than `|`, `,` before the right post); `‐`@264 r9 is the ring finger's own crease; r10 `.`@238 and `.`@252 under each post — knuckle points, open paper between",
+    "inspection": "central left `|`@233–234 r7–8 and central right `|`@253–254 r7–8 descend in parallel; r9 `!__,!`@238/242/247/252/255 supplies the low floor, with comma before the right post. `‐`@264 r9 is a separate short interior cue; r10 dots@238/252 stay separated by paper below the posts. Native one-based row/pen addresses retained; historical middle/ring names and certain knuckle-point interpretation are withdrawn.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -321,7 +321,7 @@
     "tangent_out": "N",
     "curvature": "convex",
     "inside": "above",
-    "paper": "the gap between the index finger's right flank and the middle finger's left flank stays empty down to the `ヽノ` turn"
+      "paper": "the left high root recess between opposed rising courses stays paper down to the `ヽノ` turn. Historical index/middle identities remain unresolved after the o5-pinky correction."
    },
    "native": {
     "rows": [
@@ -358,15 +358,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Cooperating joins and caps (hand rows 4/7 `/⌒ヽ`, rows 11–13 `l〉`, `人`, `ヽノ`); aahub-reference-index.md 'Other individually cited pieces' Hand aa[159]; structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Cooperating joins and caps' and 'Hand: web recesses and paper beside the pinky'; accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a p3 withdraws historical index/middle mapping after operator58603. The asymmetric recess is retained by position, not reidentified by mirroring."
    },
    "crop": "crops/sk-hand-index-middle-web.png",
-   "note": "Asymmetric web: a long `＼` diagonal from one finger meets a short `ヽノ` hook from the other, so the valley bottom sits off-centre.",
+    "note": "Asymmetric left root recess: a descending `＼` course approaches a short `ヽノ` return from the opposite side, leaving an off-centre low turn and paper above. Stable id preserves a historical index/middle alias; the exact digit mapping is unresolved, not current anatomical authority.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited `ヽノ` (rows 11–13); no operator rejection recorded"
+      "reason": "Left root-return geometry retained; historical index/middle assignment withdrawn under operator58603 and accepted aa1590dcdbecb p3. Current reading is positional; historical logs are unchanged."
    },
-   "inspection": "index finger's right flank `l`@151 r8 → `_!`@154/159 r9 → `＼`@161 r10 slides into `ヽ`@177 r11; middle finger's left flank `|`@192/196/199 r8-10 (+`,`@203 r10) curls into `ノ`@189 r11 — `ヽノ` is the web floor; `、`@151 r12 belongs to the next form below and does not touch it",
+    "inspection": "left course `l`@151 r8 → `_!`@154/159 r9 → `＼`@161 r10 approaches `ヽ`@177 r11; opposed `|`@192/196/199 r8–10 (+comma@203 r10) turns into `ノ`@189 r11. Together `ヽノ` supplies the low return; `、`@151 r12 remains separate below. Native one-based row/pen addresses retained; historical index/middle identities are withdrawn, with no new digit mapping.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -386,7 +386,7 @@
     "tangent_out": "S",
     "curvature": "convex",
     "inside": "above",
-    "paper": "gap between ring and pinky flanks above the `ヽノ`; palm paper to both sides of the `ノ/` crease"
+      "paper": "right-side digit-root recess above `ヽノ`, with palm paper on both sides of the lower `ノ/` course. Historical ring/pinky names are unresolved; the operator-corrected pinky is the separate left bent o5."
    },
    "native": {
     "rows": [
@@ -423,15 +423,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Cooperating joins and caps (hand rows 4/7 `/⌒ヽ`, rows 11–13 `l〉`, `人`, `ヽノ`); aahub-reference-index.md 'Other individually cited pieces' Hand aa[159]; structural-line-selection.md 'Worked multi-row constructions' — Hand: webbing and thumb/palm opening (resK-154 rows 10–13 `/⌒ヽ`, `l〉`, `人`, `ヽノ` and diagonal continuations; protected finger-web recesses and thumb/palm opening; counterexample: bridging a web opening or removing the thumb return)"
+      "cited_by": "construction-examples.md 'Cooperating joins and caps' and 'Hand: web recesses and paper beside the pinky'; accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a p3 withdraws historical ring/pinky mapping after operator58603. Neighboring-row turns and protected paper remain construction evidence, not named-digit authority."
    },
    "crop": "crops/sk-hand-ring-pinky-web.png",
-   "note": "Finger web `ヽ、`→`ヽノ` that continues downward as a `ノ/` palm crease: the join does not close, it hands off to an interior line.",
+    "note": "Right-side root recess: `ヽ、`→`ヽノ` turns toward a separate lower `ノ/` palm course while paper stays open around it. Stable id preserves the historical ring/pinky alias; those digit names are not current conclusions and no reversed mapping is inferred.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited `ヽノ` row 12; no operator rejection recorded"
+      "reason": "Right root-return geometry retained; ring/pinky mapping withdrawn under operator58603 and accepted aa1590dcdbecb p3. Current reading is positional; original history remains preserved."
    },
-   "inspection": "ring finger's right flank `|`@309 r9 / `l`@309 r10 turns `ヽ、`@309/321 r11 → `ヽ`@325 r12; pinky's left flank `l`@340 r9 → `〉`@344 r10 → `|`@343 r11 → `ノ`@337 r12 — the two meet as `ヽノ` r12; r13 `ノ/`@313/324 continues the meeting downward as two short palm creases, not a closed base",
+    "inspection": "left neighboring course `|`@309 r9 / `l`@309 r10 turns `ヽ、`@309/321 r11 → `ヽ`@325 r12; right neighboring course `l`@340 r9 → `〉`@344 r10 → `|`@343 r11 → `ノ`@337 r12 supplies the other side of `ヽノ`. Lower r13 `ノ/`@313/324 is a separate pair of short palm cues, with paper around it rather than a closed base. Native one-based row/pen coordinates retained; digit identities remain unresolved.",
    "inspected_by": "skill-examples agent"
   },
   {
@@ -450,7 +450,7 @@
     "tangent_out": "E",
     "curvature": "straight",
     "inside": "enclosed",
-    "paper": "between each crease and the right flank; between the two creases (rows 4-5)"
+    "paper": "inside the centre-left long digit, around the short ー/ｰ- cues and between them on rows4–5; exact anatomical digit identity remains unresolved"
    },
    "native": {
     "rows": [
@@ -489,15 +489,15 @@
     "src": "txt:collections/aahub/te-ude-03/resK-154.txt",
     "label": "手・腕03 te-ude-03 resK-154 (AAHub hand page aa[159]; resK-154 is a local filename, not an AAHub index)",
     "aahub_url": "https://aahub.org/mlt/d0b4ab5a7c00f0c7ffc3fea8b8a4e3b1",
-    "cited_by": "structural-line-selection.md 'Four important AA construction patterns' — Sparse interior cues (hand resK-154 rows 3/6/7 `ー`, `ｰ-`, `-‐`; rows 9–13 webbing and thumb/palm)"
+    "cited_by": "construction-examples.md 'Sparse interior cues' and 'Hand: web recesses and paper beside the pinky'; sparse-line-rules.md source-bound short interior-cue observation. Accepted aa159 annotation0dcdbecb59ee266418f73f8a7c1d505e8dad9b38341b89a49621851dcbe73a7a o2/p2 records the centre-left digit by position after operator58603. Historical middle-finger and thumb/palm citations are superseded anatomy, not current authority."
    },
    "crop": "crops/sk-hand-finger-crease-pair.png",
-   "note": "Two short joint cues inside one finger, each sitting nearer the left flank (≈10px ink gap) and stopping ≈16–20px short of the right flank — neither end touches a flank; the finger is otherwise two flanks and paper.",
+  "note": "Two short ー/ｰ- interior cues inside the centre-left long digit remain separated from the surrounding flanks by paper. Intervening rows contain the opposed flanks without a connecting cross-stroke. The former middle-finger identity is withdrawn; the useful construction is sparse interior articulation within a paper plane, not a newly named digit or a universal cue-length rule.",
    "status": {
     "state": "retained",
-    "reason": "skill-cited interior cues rows 3/6 (`ー`, `ｰ-`); no operator rejection recorded"
+    "reason": "Sparse interior-cue geometry retained; anatomical identification qualified by operator58603 and accepted aa1590dcdbecb o2/p2. Current reading is the centre-left long digit with unresolved anatomical identity; historical logs remain unchanged."
    },
-   "inspection": "middle finger flanks `|`/`｜` drift from 188/229 r2 to 191/233 r7; r3 `ー`@199 starts at the left flank `｜`@183's right edge and stops at 214 (11px short of `｜`@225); r6 `ｰ-`@196/206 likewise leaves the left `|`@187 and stops 16px before `|`@230; rows 4–5 have no interior mark",
+  "inspection": "centre-left long digit: neighboring `|`/`｜` courses surround r3 `ー` and r6 `ｰ-`; rows4–5 have no interior cue. Paper separates each short cue from the flanks in the full native image and crop. Retained historical pen addresses are flanks188/229 r2 to191/233 r7, `ー`@199 r3 and `ｰ-`@196/206 r6; these stored addresses are not a new measurement of ink contact. Native one-based rows correspond to accepted o2/p2 zero-based r2/r5. Exact digit name remains unresolved, with no mirrored remapping.",
    "inspected_by": "skill-examples agent"
   },
   {
