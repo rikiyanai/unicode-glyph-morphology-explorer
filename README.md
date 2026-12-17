@@ -1,13 +1,7 @@
 # Unicode Glyph Morphology Explorer
 
-## License
-
-Original project code is available under the [MIT License](LICENSE).
-
-Bundled fonts, source artwork, reference data and other third party material retain their respective terms. See [font provenance](docs/font-provenance.md), [code provenance](docs/code-provenance.md) and `docs/licenses/`.
-
 Unicode Glyph Morphology Explorer is a terminal browser for finding Unicode
-characters by how they look.
+characters by how they look, born from my ASCII art and ASCII rendering experiments. 
 
 Search for a thin stroke, dense block, diagonal ramp or related shapes without
 knowing their Unicode names. The browser renders glyphs through a fixed chain
@@ -246,39 +240,6 @@ python3 scripts/glyph_families_viewer.py --mode reviewed --glyph し --dump
 python3 scripts/occurrence_review.py --comparison
 python3 scripts/occurrence_review.py --evidence --role flank --organization path_led
 ```
-
-This is a separate **REVIEWED OCCURRENCES** axis, not the old heuristic `class`
-field renamed. The initial batch classifies **33 passages in eight drawings**:
-Madonna424; smoke09/72/153/168; tree7; church073/126. Each selection was read in
-its full native-image context and exact source text. Its record contains drawing,
-lettering or spacing use; potentially multiple construction roles; path-led,
-region-led or coupled organization; protected paper; confidence and source
-addresses. High/medium confidence expresses a review judgment, not calibrated
-probabilities, artist intent or operator acceptance.
-Construction roles are passage-level; the per-codepoint API calls them
-`passage_roles`, not individual ink-stroke annotations.
-
-**Discovery is not selection permission.** Glyph queries cannot be combined
-with the `--evidence` export. That export requires a passage role and
-organization, returns complete selected passages with paper/source/native
-positions, and supplies no glyph-frequency score or ranking. Repeated façade
-`i` is one contextual witness, not sixteen votes for contour stems. Fold `il`
-and architectural `|` remain available in their own constructions; there is
-no global vertical-glyph ban. The export is reference evidence, not a live
-renderer admission policy. The six-panel native-image/exact-text comparison is
-`assets/glyphs/roles/review-sources/upright-context-comparison.png`.
-
-For example, `i` is lettering in the basement caption, hatching in a city façade,
-and a stem within Madonna's drapery construction. `し` makes a nose hook; `川`
-contributes veil strokes; `寸ム / 寸ﾊ` turn an arch band; `ハ` shares ink between
-two neighboring round continuations. These are labels for **those occurrences**,
-not meanings assigned to their Unicode characters.
-
-Coverage is explicit: **320 selected codepoint addresses** out of 11,748 in these
-eight sources (246 drawing, 33 lettering, 41 spacing). The other **11,428 addresses
-remain unreviewed**, as do the rest of the corpus. An identical neighboring `i`
-outside a selected span receives no inferred label. Generalization, automatic
-semantic classification and a complete corpus vocabulary are not delivered here.
 
 The manual labels are
 [`assets/glyphs/roles/occurrence_reviews.v1.json`](assets/glyphs/roles/occurrence_reviews.v1.json).
