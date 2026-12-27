@@ -11,6 +11,7 @@ from __future__ import annotations
 import gzip
 import json
 import pickle
+import re
 import shutil
 import sys
 import zipfile
@@ -62,6 +63,17 @@ def write_glyphs() -> None:
     print(f"glyphs: {len(scorer.font_cps)} characters in {len(chunks)} files")
 
 
+def without_home(value):
+    """The same record, with file paths starting after the home folder."""
+    if isinstance(value, str):
+        return re.sub(r"/Users/[^/\s]+/(Projects/)?", "", value)
+    if isinstance(value, dict):
+        return {key: without_home(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return type(value)(without_home(item) for item in value)
+    return value
+
+
 def write_families() -> None:
     import aa_tools_code_audit as code_audit
     corpus = viewer.ga.Corpus()
@@ -85,8 +97,8 @@ def write_families() -> None:
         "names": [corpus.names[i] for i in used],
         "raw": np.packbits(corpus.raw[used], axis=1).tobytes(),
         "norm": np.packbits(corpus.norm[used], axis=1).tobytes(),
-        "families": families,
-        "tool_lines": {name: code_audit.detail_lines(name) for name in sorted(mapped)},
+        "families": without_home(families),
+        "tool_lines": without_home({name: code_audit.detail_lines(name) for name in sorted(mapped)}),
     }, protocol=5))
     print(f"families: {len(families)} records, {len(used)} characters, {len(images)} pictures")
 
@@ -95,7 +107,7 @@ def write_program() -> None:
     from fontTools.unicodedata import Blocks
     with zipfile.ZipFile(OUT / "program.zip", "w", zipfile.ZIP_DEFLATED) as archive:
         for name in APP_SCRIPTS:
-            archive.write(SCRIPTS / f"{name}.py", f"scripts/{name}.py")
+            archive.writestr(f"scripts/{name}.py", without_home((SCRIPTS / f"{name}.py").read_text()))
         for path in sorted((WEB / "py").glob("*.py")):
             archive.write(path, f"web/py/{path.name}")
         archive.write(Blocks.__file__, "web/py/unicode_blocks.py")
