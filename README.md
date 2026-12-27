@@ -3,6 +3,8 @@
 Unicode Glyph Morphology Explorer is a terminal browser for finding Unicode
 characters by how they look, born from my ASCII art and ASCII rendering experiments. 
 
+[Try it in your browser](https://rikiworld.com/unicode-glyph-morphology-explorer/).
+
 Search for a thin stroke, dense block, diagonal ramp or related shapes without
 knowing their Unicode names. The browser renders glyphs through a fixed chain
 of eight fonts and compares density, orientation, topology and other shape

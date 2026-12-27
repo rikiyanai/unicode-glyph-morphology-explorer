@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glyph families · Unicode Glyph Morphology Explorer</title>
+<meta name="description" content="Watch families of Unicode characters that share a shape.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body data-program="glyph_families_viewer" data-option="mode" data-value=""
+      data-files="families.bin.gz glyphs/index.json glyphs/0.bin.gz glyphs/2.bin.gz glyphs/3.bin.gz"
+      data-packages="numpy pillow">
+<header>
+  <h1>Unicode Glyph Morphology Explorer</h1>
+  <nav><a href="./">Browse glyphs</a> <a href="families.html" aria-current="page">Browse families</a>
+  <a href="https://github.com/rikiyanai/unicode-glyph-morphology-explorer">Source code</a></nav>
+  <p>Watch characters that share a shape. This is the terminal program, running in your browser.</p>
+  <div id="keys">
+    <button data-key="ArrowUp">Up</button>
+    <button data-key="ArrowDown">Down</button>
+    <button data-key="PageUp">Page up</button>
+    <button data-key="PageDown">Page down</button>
+    <button data-key="m">Next group</button>
+    <button data-key=" ">Pause</button>
+    <button data-key="-">Slower</button>
+    <button data-key="+">Faster</button>
+    <button data-key="[">Scroll up</button>
+    <button data-key="]">Scroll down</button>
+    <button data-zoom="-1">Smaller</button>
+    <button data-zoom="1">Larger</button>
+    <button id="copy">Copy screen</button>
+  </div>
+  <p id="status" role="status">Loading.</p>
+</header>
+<main id="frame"><textarea id="typing" class="away" aria-label="Type here to control the program" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+<canvas id="screen" role="img" aria-label="Program screen" aria-describedby="screen-text"></canvas></main>
+<pre id="screen-text" class="away"></pre>
+<footer><a href="licenses/FONT-METADATA.json">Font credits</a> <a href="licenses/OFL-1.1.txt">OFL</a>
+<a href="licenses/UNIFONT-LICENSE.txt">Unifont</a> <a href="licenses/ARPHIC-PUBLIC-LICENSE.txt">Arphic</a>
+<a href="licenses/APACHE-2.0.txt">Apache</a> <a href="licenses/LICENSE.txt">Code license</a></footer>
+</body>
+</html>

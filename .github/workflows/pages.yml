@@ -1,0 +1,38 @@
+name: pages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - run: python -m pip install -r requirements.txt
+      # Measuring every glyph takes most of the build, so keep the results.
+      - uses: actions/cache@v6
+        with:
+          path: .run/glyph_audit
+          key: glyph-audit-${{ hashFiles('run-families.sh', 'requirements.txt', 'scripts/*.py', 'assets/fonts/*', 'assets/glyphs/authored/**') }}
+      - run: ./scripts/build-pages.sh
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: .web
+      - id: deployment
+        uses: actions/deploy-pages@v5

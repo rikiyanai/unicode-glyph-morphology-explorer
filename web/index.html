@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unicode Glyph Morphology Explorer</title>
+<meta name="description" content="Find Unicode characters by how they look.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body data-program="glyph_morphology_browser" data-option="block" data-value="CJK Strokes"
+      data-files="glyphs/index.json glyphs/0.bin.gz glyphs/2.bin.gz glyphs/3.bin.gz" data-packages="">
+<header>
+  <h1>Unicode Glyph Morphology Explorer</h1>
+  <nav><a href="./" aria-current="page">Browse glyphs</a> <a href="families.html">Browse families</a>
+  <a href="https://github.com/rikiyanai/unicode-glyph-morphology-explorer">Source code</a></nav>
+  <p>Find Unicode characters by how they look. This is the terminal program, running in your browser.</p>
+  <div id="keys">
+    <button data-key="ArrowUp">Up</button>
+    <button data-key="ArrowDown">Down</button>
+    <button data-key="p">Previous block</button>
+    <button data-key="n">Next block</button>
+    <button data-key="s">Sort</button>
+    <button data-key="S">Reverse</button>
+    <button data-key="f">Filter</button>
+    <button data-key="t">Scope</button>
+    <button data-zoom="-1">Smaller</button>
+    <button data-zoom="1">Larger</button>
+    <button id="copy">Copy screen</button>
+  </div>
+  <form id="find">
+    <input name="text" aria-label="Name or number" placeholder="arrow or 2190" size="14" autocomplete="off">
+    <button value="/">Find glyph</button>
+    <button value="b">Find block</button>
+  </form>
+  <p id="status" role="status">Loading.</p>
+</header>
+<main id="frame"><textarea id="typing" class="away" aria-label="Type here to control the program" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+<canvas id="screen" role="img" aria-label="Program screen" aria-describedby="screen-text"></canvas></main>
+<pre id="screen-text" class="away"></pre>
+<footer><a href="licenses/FONT-METADATA.json">Font credits</a> <a href="licenses/OFL-1.1.txt">OFL</a>
+<a href="licenses/UNIFONT-LICENSE.txt">Unifont</a> <a href="licenses/ARPHIC-PUBLIC-LICENSE.txt">Arphic</a>
+<a href="licenses/APACHE-2.0.txt">Apache</a> <a href="licenses/LICENSE.txt">Code license</a></footer>
+</body>
+</html>

@@ -1,0 +1,16 @@
+:root { color-scheme: dark; }
+body { margin: 0; padding: 0 12px; background: #111; color: #ccc; font: 15px/1.5 system-ui, sans-serif; }
+header { padding: 10px 0 6px; }
+h1 { display: inline; margin: 0 16px 0 0; font-size: 17px; }
+nav { display: inline; }
+nav a, footer a { margin-right: 12px; }
+a { color: #8cf; }
+a[aria-current] { color: #ccc; text-decoration: none; }
+p { margin: 4px 0; max-width: 75ch; }
+#keys, #find { display: inline-block; margin: 4px 12px 4px 0; }
+button, input { font: inherit; font-size: 13px; padding: 2px 8px; border: 1px solid #555; border-radius: 3px; background: #222; color: #ddd; }
+#frame { position: relative; overflow-x: auto; }
+canvas { display: block; image-rendering: pixelated; }
+#typing:focus-visible + canvas { outline: 1px solid #444; }
+footer { padding: 6px 0 10px; font-size: 13px; }
+.away { position: absolute; padding: 0; border: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); }
