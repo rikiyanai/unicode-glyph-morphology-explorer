@@ -1,5 +1,6 @@
 {
   "document_owners": [
-    "assets/glyphs/roles/stroke-review/media/"
+    "assets/glyphs/roles/stroke-review/media/",
+    "docs/EXPLORER_REFERENCE.md"
   ]
 }
